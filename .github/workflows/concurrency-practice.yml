@@ -1,0 +1,40 @@
+name: Concurrency and Cancle In Progress Practice
+on:
+    workflow_dispatch: 
+
+jobs:
+    docker:
+        name: Docker Build Job
+        runs-on: ubuntu-latest
+        steps:
+            - name: Docker Build Simulate
+              run: |
+                echo "=================================="
+                echo "Docker Build started..."
+                echo "Image Building..."
+                sleep 5
+                echo "Docker build completed."
+    deploy:
+        needs: docker
+        name: Deploy Job
+        runs-on: ubuntu-latest
+        concurrency: 
+            group: production-deployment
+            cancel-in-progress: true
+        steps:
+            - name: Deploy Started
+              run: |
+                echo "Deploy is running..."
+                echo "it will take 2 minutes to complete"
+                sleep 120
+            - name: Deploy Completed
+              run: |
+                echo "================================"
+                echo "PRODUCTION DEPLOY SUCCESSFUL"
+                      
+            
+            
+            
+                      
+                
+            
